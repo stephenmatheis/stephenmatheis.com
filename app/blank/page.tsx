@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import { monoDark, monoLight, mutedDark, mutedLight } from '@/app/theme';
 import { html } from '@/app/html';
-import { raw } from '@/app/raw';
 import { Divider } from '@/components/Divider';
+import { Client } from './client';
 
 export default function BlankPage() {
-    const text = raw('app/blank/blank.css');
-
     const pageHtml = html({
         file: 'app/blank/page.tsx',
         themes: {
@@ -27,7 +25,7 @@ export default function BlankPage() {
     return (
         <main>
             <div className="code-block" aria-hidden="true" dangerouslySetInnerHTML={{ __html: pageHtml }} />
-            <Divider text={'FizzBuzz'} />
+            <Divider text={'Blank'} />
             <div className="code-block" aria-hidden="true" dangerouslySetInnerHTML={{ __html: blankCSS }} />
             <section className="cloaked">
                 <h1>Blank</h1>
@@ -35,8 +33,8 @@ export default function BlankPage() {
                 <nav>
                     <Link href="/">Home</Link>
                 </nav>
-                <pre>{text}</pre>
             </section>
+            <Client />
         </main>
     );
 }

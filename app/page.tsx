@@ -1,9 +1,11 @@
 import Link from 'next/link';
-import { mutedDark, mutedLight } from '@/app/theme';
-import { html } from './html';
+import { monoDark, monoLight, mutedDark, mutedLight } from '@/app/theme';
+import { html } from '@/app/html';
+import { Divider } from '@/components/Divider';
+import { Client } from './client';
 
 export default function Home() {
-    const highlightedHtml = html({
+    const pageHtml = html({
         file: 'app/page.tsx',
         themes: {
             light: mutedLight,
@@ -11,9 +13,20 @@ export default function Home() {
         },
     });
 
+    const globalsSCSS = html({
+        file: 'app/globals.scss',
+        lang: 'scss',
+        themes: {
+            light: monoLight,
+            dark: monoDark,
+        },
+    });
+
     return (
         <main>
-            <div className="code-block" aria-hidden="true" dangerouslySetInnerHTML={{ __html: highlightedHtml }} />
+            <div className="code-block" aria-hidden="true" dangerouslySetInnerHTML={{ __html: pageHtml }} />
+            <Divider text={'Global Styles'} />
+            <div className="code-block" aria-hidden="true" dangerouslySetInnerHTML={{ __html: globalsSCSS }} />
             <section className="cloaked">
                 <h1>Stephen Matheis</h1>
                 <p>Front-End Software Engineer</p>
@@ -42,6 +55,7 @@ export default function Home() {
                     </li>
                 </ul>
             </section>
+            <Client />
         </main>
     );
 }

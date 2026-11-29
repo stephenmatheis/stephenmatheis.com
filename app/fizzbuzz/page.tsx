@@ -1,13 +1,10 @@
 import Link from 'next/link';
 import { monoDark, monoLight, mutedDark, mutedLight } from '@/app/theme';
-import { raw } from '@/app/raw';
 import { html } from '@/app/html';
 import { Divider } from '@/components/Divider';
-import { FizzBuzzClient } from './FizzBuzzClient';
+import { Client } from './client';
 
 export default function FizzBuzzPage() {
-    const text = raw('app/fizzbuzz/fizzbuzz.ts');
-
     const pageHtml = html({
         file: 'app/fizzbuzz/page.tsx',
         themes: {
@@ -36,9 +33,8 @@ export default function FizzBuzzPage() {
                 <nav>
                     <Link href="/">Home</Link>
                 </nav>
-                <pre>{text}</pre>
             </section>
-            <FizzBuzzClient />
+            <Client />
         </main>
     );
 }

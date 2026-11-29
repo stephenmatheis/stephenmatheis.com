@@ -2,7 +2,7 @@
 
 import { useFizzBuzz } from './useFizzBuzz';
 
-export function FizzBuzzClient() {
+export function Client() {
     useFizzBuzz();
 
     return null;
