@@ -24,7 +24,6 @@ export function useFavicon() {
 
         const timer = setInterval(() => {
             frame.current = (frame.current + 1) % FRAMES;
-            console.log(frame.current);
 
             paint();
         }, 1000);
