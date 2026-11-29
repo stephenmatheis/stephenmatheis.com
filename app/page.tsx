@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { mutedLight } from '@/app/theme';
+import { mutedDark, mutedLight } from '@/app/theme';
 import { html } from './html';
 
 export default function Home() {
@@ -7,6 +7,7 @@ export default function Home() {
         file: 'app/page.tsx',
         themes: {
             light: mutedLight,
+            dark: mutedDark,
         },
     });
 

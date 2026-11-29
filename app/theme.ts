@@ -69,6 +69,74 @@ export const mutedLight: Theme = {
     },
 };
 
+const grayDark = '#666666';
+
+export const mutedDark: Theme = {
+    name: 'Mono Dark',
+    appearance: 'dark',
+    style: {
+        'editor.background': '#000000',
+        'editor.foreground': grayDark,
+        syntax: {
+            // Comments
+            comment: { color: grayDark },
+            'comment.doc': { color: grayDark },
+
+            // Strings & Literals
+            string: { color: grayDark },
+            'string.escape': { color: grayDark },
+            'string.regex': { color: grayDark },
+            'string.special': { color: grayDark },
+            'string.special.symbol': { color: grayDark },
+            number: { color: grayDark },
+            boolean: { color: grayDark },
+            constant: { color: grayDark },
+
+            // Keywords & Operators
+            keyword: { color: grayDark },
+            operator: { color: grayDark },
+            preproc: { color: grayDark },
+
+            // Identifiers & Variables
+            variable: { color: grayDark },
+            'variable.parameter': { color: grayDark },
+            'variable.special': { color: grayDark },
+            property: { color: grayDark },
+            label: { color: grayDark },
+
+            // Functions & Types
+            function: { color: grayDark },
+            'function.method': { color: grayDark },
+            'function.builtin': { color: grayDark },
+            constructor: { color: grayDark },
+            type: { color: grayDark },
+            'type.builtin': { color: grayDark },
+            enum: { color: grayDark },
+            variant: { color: grayDark },
+
+            // Markup / JSX / HTML
+            tag: { color: grayDark },
+            attribute: { color: grayDark },
+            embedded: { color: grayDark },
+
+            // Punctuation
+            punctuation: { color: grayDark },
+            'punctuation.bracket': { color: grayDark },
+            'punctuation.delimiter': { color: grayDark },
+            'punctuation.list_marker': { color: grayDark },
+            'punctuation.special': { color: grayDark },
+
+            // Prose / Links
+            title: { color: grayDark },
+            emphasis: { color: grayDark },
+            'emphasis.strong': { color: grayDark },
+            link_text: { color: grayDark },
+            link_uri: { color: grayDark },
+            predictive: { color: grayDark },
+        },
+    },
+};
+
 export const monoLight: Theme = {
     name: 'Mono Light',
     appearance: 'light',
