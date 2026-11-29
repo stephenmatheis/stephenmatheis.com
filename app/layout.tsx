@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { Hooks } from '@/components/Hooks';
 import './globals.scss';
+import { CommandPalette } from '@/components/CommandPalette';
 
 export const metadata: Metadata = {
     title: '# Stephen Matheis',
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <html lang="en">
             <body className={`${DepartureMono.variable} ${CommitMono.variable}`}>
                 {children}
+                <CommandPalette />
                 <Hooks />
             </body>
         </html>

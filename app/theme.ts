@@ -1,7 +1,12 @@
 // app/theme.ts
 import type { Theme } from '@pierre/highlights';
 
+// const red = '#DC3545';
+// const white = '#ADAEB2';
+// const black = '#111111';
+// const darkBg = '#1a1a1a';
 const grayLight = '#aaaaaa';
+const grayDark = '#666666';
 
 export const mutedLight: Theme = {
     name: 'Mono Light',
@@ -68,8 +73,6 @@ export const mutedLight: Theme = {
         },
     },
 };
-
-const grayDark = '#666666';
 
 export const mutedDark: Theme = {
     name: 'Mono Dark',
