@@ -1,4 +1,6 @@
 :root {
+    --gray: #aaaaaa;
+
     color-scheme: light dark;
 }
 
@@ -6,6 +8,11 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+::selection {
+    color: inherit;
+    background-color: light-dark(#eeeeee, #333333);
 }
 
 html,
@@ -23,11 +30,11 @@ html {
     text-size-adjust: 100%;
 }
 
-body,
-pre,
-code {
-    font-family: var(--font-mono);
-}
+// body,
+// pre,
+// code {
+//     font-family: var(--font-mono);
+// }
 
 .code-block {
     pre {
@@ -36,7 +43,13 @@ code {
         code {
             display: block;
             width: 100%;
+            padding-block: 1lh;
+            padding-inline: 4ch;
             overflow: auto;
+
+            @media (max-width: 768px) {
+                padding-inline: 2ch;
+            }
 
             a {
                 color: #ff0000;
@@ -46,23 +59,19 @@ code {
                 &:hover {
                     opacity: 0.8;
                 }
+
+                &::selection {
+                    color: inherit;
+                }
             }
         }
     }
 }
 
-.code-block pre code,
-.divider {
-    padding: 4ch;
-
-    @media (max-width: 768px) {
-        padding-inline: 2ch;
-    }
-}
-
 .divider {
     padding-block: 1lh;
-    color: #aaaaaa;
+    // color: var(--gray);
+    color: #000000;
     white-space: nowrap;
     text-overflow: '';
     overflow: hidden;

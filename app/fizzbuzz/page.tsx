@@ -1,32 +1,34 @@
-import { githubDark, githubLight } from '@pierre/highlights/themes';
-import { mutedLight } from '@/app/theme';
+import Link from 'next/link';
+import { monoDark, monoLight, mutedDark, mutedLight } from '@/app/theme';
 import { raw } from '@/app/raw';
 import { html } from '@/app/html';
-import { Client } from './client';
-import Link from 'next/link';
+import { Divider } from '@/components/Divider';
+import { FizzBuzzClient } from './FizzBuzzClient';
 
 export default function FizzBuzzPage() {
     const text = raw('app/fizzbuzz/fizzbuzz.ts');
-    const fizzBuzzHtml = html({
-        file: 'app/fizzbuzz/fizzbuzz.ts',
-        lang: 'ts',
-        themes: {
-            light: githubLight,
-            dark: githubDark,
-        },
-    });
+
     const pageHtml = html({
         file: 'app/fizzbuzz/page.tsx',
         themes: {
             light: mutedLight,
+            dark: mutedDark,
+        },
+    });
+
+    const fizzBuzzHtml = html({
+        file: 'app/fizzbuzz/fizzbuzz.ts',
+        lang: 'ts',
+        themes: {
+            light: monoLight,
+            dark: monoDark,
         },
     });
 
     return (
         <main>
-            <Client />
             <div className="code-block" aria-hidden="true" dangerouslySetInnerHTML={{ __html: pageHtml }} />
-            <pre className="divider">{Array.from({ length: 80 }, () => '/')}</pre>
+            <Divider text={'FizzBuzz'} />
             <div className="code-block" aria-hidden="true" dangerouslySetInnerHTML={{ __html: fizzBuzzHtml }} />
             <section className="cloaked">
                 <h1>FizzBuzz</h1>
@@ -36,6 +38,7 @@ export default function FizzBuzzPage() {
                 </nav>
                 <pre>{text}</pre>
             </section>
+            <FizzBuzzClient />
         </main>
     );
 }
