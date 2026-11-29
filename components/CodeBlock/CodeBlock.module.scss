@@ -1,0 +1,31 @@
+.code-block {
+    pre {
+        background-color: transparent !important;
+
+        code {
+            display: block;
+            width: 100%;
+            padding-block: 1lh;
+            padding-inline: 4ch;
+            overflow: auto;
+
+            @media (max-width: 768px) {
+                padding-inline: 2ch;
+            }
+
+            a {
+                color: #ff0000;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+
+                &:hover {
+                    opacity: 0.8;
+                }
+
+                &::selection {
+                    color: inherit;
+                }
+            }
+        }
+    }
+}

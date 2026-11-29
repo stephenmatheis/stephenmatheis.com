@@ -3,7 +3,7 @@ import type { Lang, Theme } from '@pierre/highlights';
 import { monoDark, monoLight } from './theme';
 import { raw } from './raw';
 
-type Options = {
+export type Options = {
     file: string;
     lang?: Lang | (string & {});
     themes?: {

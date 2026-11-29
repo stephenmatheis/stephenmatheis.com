@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
+const FRAMES = 1;
+
 export function useFavicon() {
     const frame = useRef(0);
 
@@ -21,7 +23,8 @@ export function useFavicon() {
         paint();
 
         const timer = setInterval(() => {
-            frame.current = (frame.current + 1) % 4;
+            frame.current = (frame.current + 1) % FRAMES;
+            console.log(frame.current);
 
             paint();
         }, 1000);
