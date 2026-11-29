@@ -29,3 +29,10 @@ html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
+
+body,
+pre,
+code {
+    // font-family: var(--font-departure-mono);
+    font-family: var(--font-commit-mono);
+}
