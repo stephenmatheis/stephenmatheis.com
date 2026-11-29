@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Cloaked } from '@/components/Cloaked/Cloaked';
 import { CodeBlock } from '@/components/CodeBlock';
 import { Divider } from '@/components/Divider';
 import { Client } from './client';
@@ -9,13 +10,13 @@ export default function FizzBuzzPage() {
             <CodeBlock file="app/fizzbuzz/page.tsx" lang="tsx" muted />
             <Divider text={'Blank'} />
             <CodeBlock file="app/fizzbuzz/fizzbuzz.ts" lang="css" />
-            <section className="cloaked">
+            <Cloaked>
                 <h1>FizzBuzz</h1>
                 <p>Open your browser console and run fizzBuzz().</p>
                 <nav>
                     <Link href="/">Home</Link>
                 </nav>
-            </section>
+            </Cloaked>
             <Client />
         </main>
     );
