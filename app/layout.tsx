@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { CommandPalette } from '@/components/CommandPalette';
 import { Hooks } from '@/components/Hooks';
 import './globals.scss';
-import { CommandPalette } from '@/components/CommandPalette';
 
 export const metadata: Metadata = {
     title: '# Stephen Matheis',
