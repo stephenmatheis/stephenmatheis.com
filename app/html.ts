@@ -6,27 +6,14 @@ import { raw } from './raw';
 export type Options = {
     file: string;
     lang?: Lang | (string & {});
+    path?: string;
     themes?: {
         light?: Theme;
         dark?: Theme;
     };
 };
 
-function convertToLink(link: string, quote: string, label = `${quote}${link}${quote}`) {
-    if (link.split('/')[0] === 'next') {
-        return label;
-    }
-
-    const slug = link.toLowerCase().replace('@/', '/').replace('./', '/');
-
-    return `<a href="${slug}">${label}</a>`;
-}
-
-function separateAndConvertNamesToLinks(names: string, link: string, quote: string) {
-    return names.replace(/\b(?!type\b|as\b)(\w+)/g, (name) => convertToLink(link, quote, name));
-}
-
-export function html({ file, lang, themes }: Options) {
+export function html({ file, lang, path, themes }: Options) {
     const text = raw(file);
     const bytes = codeToHtml(text, {
         lang: lang || 'tsx',
@@ -36,6 +23,24 @@ export function html({ file, lang, themes }: Options) {
         },
         defaultColor: 'light-dark()',
     });
+
+    function convertToLink(link: string, quote: string, label = `${quote}${link}${quote}`) {
+        if (link.split('/')[0] === 'next') {
+            return label;
+        }
+
+        // const slug = link.toLowerCase().replace('@/', '/').replace('./', '/');
+        const slug = link
+            // .toLowerCase()
+            .replace('@/', '/')
+            .replace('./', path ? `${path}/` : '');
+
+        return `<a href="${slug}">${label}</a>`;
+    }
+
+    function separateAndConvertNamesToLinks(names: string, link: string, quote: string) {
+        return names.replace(/\b(?!type\b|as\b)(\w+)/g, (name) => convertToLink(link, quote, name));
+    }
 
     return (
         new TextDecoder()

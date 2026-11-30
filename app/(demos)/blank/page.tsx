@@ -7,9 +7,9 @@ import { Client } from './client';
 export default function BlankPage() {
     return (
         <main>
-            <CodeBlock file="app/blank/page.tsx" lang="tsx" muted />
+            <CodeBlock file="app/(demos)/blank/page.tsx" lang="tsx" path="blank" muted />
             <Divider text={'Blank'} />
-            <CodeBlock file="app/blank/blank.css" lang="css" />
+            <CodeBlock file="app/(demos)/blank/blank.css" lang="css" />
             <Cloaked>
                 <h1>Blank</h1>
                 <p>My go-to CSS reset.</p>

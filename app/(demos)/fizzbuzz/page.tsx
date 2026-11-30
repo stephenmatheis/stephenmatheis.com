@@ -7,9 +7,9 @@ import { Client } from './client';
 export default function FizzBuzzPage() {
     return (
         <main>
-            <CodeBlock file="app/fizzbuzz/page.tsx" lang="tsx" muted />
+            <CodeBlock file="app/(demos)/fizzbuzz/page.tsx" lang="tsx" path="fizzbuzz" muted />
             <Divider text={'Blank'} />
-            <CodeBlock file="app/fizzbuzz/fizzbuzz.ts" lang="css" />
+            <CodeBlock file="app/(demos)/fizzbuzz/fizzbuzz.ts" lang="css" />
             <Cloaked>
                 <h1>FizzBuzz</h1>
                 <p>Open your browser console and run fizzBuzz().</p>

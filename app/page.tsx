@@ -7,7 +7,7 @@ import { Client } from './client';
 export default function Home() {
     return (
         <main>
-            <CodeBlock file="app/page.tsx" lang="tsx" muted />
+            <CodeBlock file="app/page.tsx" lang="tsx" path="app" muted />
             <Divider text={'Layout'} />
             <CodeBlock file="app/layout.tsx" lang="tsx" />
             <Divider text={'Global Styles'} />
@@ -21,25 +21,13 @@ export default function Home() {
                 </header>
                 <section>
                     <h2>Links</h2>
-                    <ul>
-                        <li>
-                            <a href="https://github.com/stephenmatheis">GitHub</a>
-                        </li>
-                        <li>
-                            <a href="https://codepen.io/stephenmatheis">CodePen</a>
-                        </li>
-                    </ul>
+                    <a href="https://github.com/stephenmatheis">GitHub</a>
+                    <a href="https://codepen.io/stephenmatheis">CodePen</a>
                 </section>
                 <section>
                     <h2>Code</h2>
-                    <ul>
-                        <li>
-                            <Link href="/fizzbuzz">FizzBuzz</Link>
-                        </li>
-                        <li>
-                            <Link href="/blank">Blank</Link>
-                        </li>
-                    </ul>
+                    <Link href="/fizzbuzz">FizzBuzz</Link>
+                    <Link href="/blank">Blank</Link>
                 </section>
             </Cloaked>
             <Client />
