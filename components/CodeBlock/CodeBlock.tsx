@@ -5,13 +5,15 @@ import styles from './CodeBlock.module.scss';
 type CodeBlockOptions = Options & {
     muted?: boolean;
     path?: string;
+    isIndex?: boolean;
 };
 
-export function CodeBlock({ file, lang, themes, path, muted = false }: CodeBlockOptions) {
+export function CodeBlock({ file, lang, themes, muted = false, path, isIndex }: CodeBlockOptions) {
     const code = html({
         file,
         lang,
         path,
+        isIndex,
         themes: muted ? { light: mutedLight, dark: mutedDark } : themes,
     });
 

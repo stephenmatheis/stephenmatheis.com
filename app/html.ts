@@ -7,14 +7,76 @@ export type Options = {
     file: string;
     lang?: Lang | (string & {});
     path?: string;
+    isIndex?: boolean;
     themes?: {
         light?: Theme;
         dark?: Theme;
     };
 };
 
-export function html({ file, lang, path, themes }: Options) {
+function convertToLink({
+    link,
+    quote,
+    label = `${quote}${link}${quote}`,
+    prefix,
+    path,
+    isPath,
+    isIndex,
+}: {
+    link: string;
+    quote: string;
+    label?: string;
+    prefix?: string;
+    path?: string;
+    isPath?: boolean;
+    isIndex?: boolean;
+}) {
+    if (link.split('/')[0] === 'next') {
+        return label;
+    }
+
+    let slug = link.replace('@/', '/').replace('./', path ? `${path}/` : '');
+
+    if (link.includes('components')) {
+        if (isPath) {
+            slug = `${slug}/index.ts`;
+        } else {
+            slug = `${slug}/${label}.tsx`;
+        }
+    } else if (!isIndex) {
+        slug = `${slug}.ts`;
+    }
+
+    if (isIndex && prefix?.trim() === 'export') {
+        slug = `${slug}.tsx`;
+    }
+
+    return `<a href="${slug}">${label}</a>`;
+}
+
+function separateAndConvertNamesToLinks({
+    names,
+    link,
+    quote,
+    prefix,
+    path,
+    isIndex,
+}: {
+    names: string;
+    link: string;
+    quote: string;
+    prefix?: string;
+    path?: string;
+    isIndex?: boolean;
+}) {
+    return names.replace(/\b(?!type\b|as\b)(\w+)/g, (name) =>
+        convertToLink({ link, quote, label: name, prefix, path, isIndex }),
+    );
+}
+
+export function html({ file, lang, path, isIndex, themes }: Options) {
     const text = raw(file);
+
     const bytes = codeToHtml(text, {
         lang: lang || 'tsx',
         themes: {
@@ -23,24 +85,6 @@ export function html({ file, lang, path, themes }: Options) {
         },
         defaultColor: 'light-dark()',
     });
-
-    function convertToLink(link: string, quote: string, label = `${quote}${link}${quote}`) {
-        if (link.split('/')[0] === 'next') {
-            return label;
-        }
-
-        // const slug = link.toLowerCase().replace('@/', '/').replace('./', '/');
-        const slug = link
-            // .toLowerCase()
-            .replace('@/', '/')
-            .replace('./', path ? `${path}/` : '');
-
-        return `<a href="${slug}">${label}</a>`;
-    }
-
-    function separateAndConvertNamesToLinks(names: string, link: string, quote: string) {
-        return names.replace(/\b(?!type\b|as\b)(\w+)/g, (name) => convertToLink(link, quote, name));
-    }
 
     return (
         new TextDecoder()
@@ -62,21 +106,21 @@ export function html({ file, lang, path, themes }: Options) {
                     quote: string,
                     link: string,
                 ) => {
-                    const directPart = direct ? `${convertToLink(link, quote, direct)}${comma}` : '';
+                    const directPart = direct ? `${convertToLink({ link, quote, label: direct, path })}${comma}` : '';
 
-                    return `${prefix}${directPart}{${separateAndConvertNamesToLinks(names, link, quote)}}${from}${convertToLink(link, quote)}`;
+                    return `${prefix}${directPart}{${separateAndConvertNamesToLinks({ names, link, quote, prefix, path, isIndex })}}${from}${convertToLink({ link, quote, path, isPath: true, prefix, isIndex })}`;
                 },
             )
             // Direct imports
             .replace(
                 /(\bimport[^\S\r\n]+(?:type[^\S\r\n]+)?)(\w+)([^\S\r\n]+from[^\S\r\n]+)(['"])([^'"\r\n]+)\4/g,
                 (_match, p1: string, p2: string, p3: string, p4: string, p5: string) =>
-                    `${p1}${convertToLink(p5, p4, p2)}${p3}${convertToLink(p5, p4)}`,
+                    `${p1}${convertToLink({ link: p5, quote: p4, label: p2, path })}${p3}${convertToLink({ link: p5, quote: p4, path })}`,
             )
             // Unnamed imports
             .replace(
                 /(\bimport[^\S\r\n]+)(['"])([^'"\r\n]+)\2/g,
-                (_match, p1: string, p2: string, p3: string) => `${p1}${convertToLink(p3, p2)}`,
+                (_match, p1: string, p2: string, p3: string) => `${p1}${convertToLink({ link: p3, quote: p2, path })}`,
             )
     );
 }
