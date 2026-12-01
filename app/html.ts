@@ -2,6 +2,7 @@ import { codeToHtml } from '@pierre/highlights';
 import type { Lang, Theme } from '@pierre/highlights';
 import { monoDark, monoLight } from './theme';
 import { raw } from './raw';
+import styles from '@/components/CodeBlock/CodeBlock.module.scss';
 
 export type Options = {
     file: string;
@@ -60,7 +61,7 @@ function convertToLink({
         slug = `${slug}.tsx`;
     }
 
-    return `<a href="${slug}">${label}</a>`;
+    return `<a class="${styles.import}" href="${slug}">${label}</a>`;
 }
 
 function separateAndConvertNamesToLinks({

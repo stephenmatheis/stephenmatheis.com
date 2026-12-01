@@ -25,6 +25,12 @@
                 &::selection {
                     color: inherit;
                 }
+
+                &.import {
+                    cursor: inherit;
+                    color: inherit;
+                    text-decoration: none;
+                }
             }
         }
     }
