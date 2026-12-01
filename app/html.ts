@@ -35,6 +35,10 @@ function convertToLink({
         return label;
     }
 
+    if (label === 'styles') {
+        return label;
+    }
+
     let slug = link.replace('@/', '/').replace('./', path ? `${path}/` : '');
 
     if (link.includes('components')) {
@@ -44,7 +48,12 @@ function convertToLink({
             slug = `${slug}/${label}.tsx`;
         }
     } else if (!isIndex) {
-        slug = `${slug}.ts`;
+        const parts = slug.split('.');
+        const hasExt = parts.length > 1 && parts.at(-1);
+
+        if (!hasExt) {
+            slug = `${slug}.ts`;
+        }
     }
 
     if (isIndex && prefix?.trim() === 'export') {
@@ -114,13 +123,13 @@ export function html({ file, lang, path, isIndex, themes }: Options) {
             // Direct imports
             .replace(
                 /(\bimport[^\S\r\n]+(?:type[^\S\r\n]+)?)(\w+)([^\S\r\n]+from[^\S\r\n]+)(['"])([^'"\r\n]+)\4/g,
-                (_match, p1: string, p2: string, p3: string, p4: string, p5: string) =>
-                    `${p1}${convertToLink({ link: p5, quote: p4, label: p2, path })}${p3}${convertToLink({ link: p5, quote: p4, path })}`,
+                (_match, prefix: string, direct: string, from: string, quote: string, link: string) => {
+                    return `${prefix}${convertToLink({ link: link, quote: quote, label: direct, path })}${from}${convertToLink({ link: link, quote: quote, path })}`;
+                },
             )
             // Unnamed imports
-            .replace(
-                /(\bimport[^\S\r\n]+)(['"])([^'"\r\n]+)\2/g,
-                (_match, p1: string, p2: string, p3: string) => `${p1}${convertToLink({ link: p3, quote: p2, path })}`,
-            )
+            .replace(/(\bimport[^\S\r\n]+)(['"])([^'"\r\n]+)\2/g, (_match, p1: string, p2: string, p3: string) => {
+                return `${p1}${convertToLink({ link: p3, quote: p2, path })}`;
+            })
     );
 }
