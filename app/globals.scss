@@ -1,9 +1,10 @@
 :root {
-    --bg: light-dark(#ffffff, #1a1a1a);
+    --bg: light-dark(#ffffff, #000000);
     --gray: #aaaaaa;
     --subtle: #cccccc;
     --border-color: #ededed;
     --selected-bg: #ededed;
+    --red: #ff0000;
     --selection-bg: light-dark(#eeeeee, #333333);
 
     color-scheme: light dark;
@@ -46,4 +47,10 @@ pre,
 code {
     // font-family: var(--font-departure-mono);
     font-family: var(--font-commit-mono);
+}
+
+main {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
 }
