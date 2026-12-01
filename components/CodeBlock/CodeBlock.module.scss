@@ -1,3 +1,21 @@
+:global(body.mod-held) {
+    .code-block {
+        pre {
+            code {
+                a {
+                    &.import {
+                        &:hover {
+                            cursor: pointer;
+                            color: var(--red);
+                            text-decoration: underline;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 .code-block {
     pre {
         background-color: transparent !important;
@@ -18,19 +36,26 @@
                 text-decoration: underline;
                 text-underline-offset: 3px;
 
-                // &:hover {
-                //     opacity: 0.8;
-                // }
-
                 &::selection {
                     color: inherit;
                 }
 
                 &.import {
-                    cursor: inherit;
                     color: inherit;
                     text-decoration: none;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
                 }
+
+                // @media (min-width: 769px) {
+                //     &.import {
+                //         cursor: inherit;
+                //         color: inherit;
+                //         text-decoration: none;
+                //     }
+                // }
             }
         }
     }
