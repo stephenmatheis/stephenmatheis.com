@@ -1,17 +1,14 @@
 import Link from 'next/link';
 import { Cloaked } from '@/components/Cloaked';
 import { CodeBlock } from '@/components/CodeBlock';
-import { Divider } from '@/components/Divider';
+import { Footer } from '@/components/Footer';
 import { Client } from './client';
 
 export default function Home() {
     return (
         <main>
             <CodeBlock file="app/page.tsx" lang="tsx" path="app" muted />
-            <Divider text={'Layout'} />
-            <CodeBlock file="app/layout.tsx" lang="tsx" />
-            <Divider text={'Global Styles'} />
-            <CodeBlock file="app/globals.scss" lang="scss" />
+            <Footer />
             <Cloaked>
                 <header>
                     <h1>Stephen Matheis</h1>
