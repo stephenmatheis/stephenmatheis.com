@@ -8,7 +8,7 @@ export default function FizzBuzzPage() {
     return (
         <main>
             <CodeBlock file="app/(demos)/fizzbuzz/page.tsx" lang="tsx" path="fizzbuzz" muted />
-            <Divider text={'Blank'} />
+            <Divider text={'FizzBuzz'} />
             <CodeBlock file="app/(demos)/fizzbuzz/fizzbuzz.ts" lang="css" />
             <Cloaked>
                 <h1>FizzBuzz</h1>
