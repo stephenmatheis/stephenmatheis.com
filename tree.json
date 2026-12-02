@@ -156,8 +156,16 @@
                     "type": "directory",
                     "name": "(routes)",
                     "contents": [
-                        { "type": "directory", "name": "docs", "contents": [{ "type": "file", "name": "page.tsx" }] },
-                        { "type": "directory", "name": "index", "contents": [{ "type": "file", "name": "page.tsx" }] },
+                        {
+                            "type": "directory",
+                            "name": "docs",
+                            "contents": [{ "type": "file", "name": "page.tsx" }]
+                        },
+                        {
+                            "type": "directory",
+                            "name": "index",
+                            "contents": [{ "type": "file", "name": "page.tsx" }]
+                        },
                         { "type": "file", "name": "layout.tsx" }
                     ]
                 },

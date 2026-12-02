@@ -26,7 +26,7 @@ export function useFavicon() {
             frame.current = (frame.current + 1) % FRAMES;
 
             paint();
-        }, 1000);
+        }, 1000 / 12);
 
         scheme.addEventListener('change', paint);
 

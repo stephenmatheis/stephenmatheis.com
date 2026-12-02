@@ -3,16 +3,17 @@ import { html, type Options } from '@/app/html';
 import styles from './CodeBlock.module.scss';
 
 type CodeBlockOptions = Options & {
+    slug?: string[];
     muted?: boolean;
     path?: string;
     isIndex?: boolean;
 };
 
-export function CodeBlock({ file, lang, themes, muted = false, path, isIndex }: CodeBlockOptions) {
+export function CodeBlock({ file, lang, slug, themes, muted = false, isIndex }: CodeBlockOptions) {
     const code = html({
         file,
         lang,
-        path,
+        slug,
         isIndex,
         themes: muted ? { light: mutedLight, dark: mutedDark } : themes,
     });

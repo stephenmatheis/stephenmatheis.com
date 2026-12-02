@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Cloaked } from '@/components/Cloaked/Cloaked';
+import { Cloaked } from '@/components/Cloaked';
 import { CodeBlock } from '@/components/CodeBlock';
 import { Divider } from '@/components/Divider';
 import { Client } from './client';
