@@ -25,12 +25,6 @@ html,
 body {
     min-height: 100%;
     background-color: var(--bg);
-
-    // Departure Mono
-    // font-size: 11px;
-    // line-height: 16.5px;
-
-    // Commit Mono
     font-size: 12px;
     line-height: 18px;
 }
@@ -45,7 +39,6 @@ html {
 body,
 pre,
 code {
-    // font-family: var(--font-departure-mono);
     font-family: var(--font-commit-mono);
 }
 

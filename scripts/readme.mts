@@ -10,14 +10,7 @@ const NON_BREAKING_SPACE = ' ';
 const GAP_AFTER_VERSION = 1;
 const GAP_AFTER_NAME = 4;
 const REPO_URL = 'https://github.com/stephenmatheis/stephenmatheis.com';
-
 const siteName = 'stephenmatheis.com';
-
-const details = `
-Previous versions are branches with the format ${backticks('vNN/name')} and are deployed at ${backticks('vN.stephenmatheis.com')}.
-${backticks('main')} is live at stephenmatheis.com.
-`;
-
 const instructionsHeading = 'To archive the live version';
 const instructionsOrderedLines = [
     `Push ${backticks('main')} to a new branch named ${backticks('vNN/name')}.`,
@@ -25,15 +18,12 @@ const instructionsOrderedLines = [
     `In ${backticks('scripts/readme.mts')}, move live into the archive object array, give it a name, then increment live's number.`,
     `Run ${backticks('npm run readme')}.`,
 ];
-
 const commands = ['npm run dev', 'npm run build', 'npm run readme'];
-
 const live = {
     number: 43,
     name: 'Live',
     branch: 'main',
 };
-
 const archive = [
     {
         number: 1,
@@ -246,7 +236,6 @@ const archive = [
         branch: 'v42/ascii',
     },
 ];
-
 const readmeUrl = new URL('../README.md', import.meta.url);
 const newestFirst = [...archive].sort((a, b) => b.number - a.number);
 const everyVersion = [live, ...newestFirst];
@@ -274,7 +263,6 @@ const siteNameBlock = `<samp>${siteName}</samp>`;
 const liveBlock = `<samp>${line(live, 'https://stephenmatheis.com')}</samp>`;
 const archiveLines = newestFirst.map((version) => line(version, `https://v${version.number}.stephenmatheis.com`));
 const archiveBlock = `<samp>${archiveLines.join('\\\n')}</samp>`;
-const detailsBlock = `<samp>${details.trim().split('\n').join('\\\n')}</samp>`;
 const instructionsHeadingBlock = `${instructionsHeading}:\\\n`;
 const instructionsOrderedLinesBlock = `${instructionsOrderedLines.map((step, index) => `${index + 1}\\. ${step}`).join('\\\n')}`;
 const instructionsBlock = `<samp>${instructionsHeadingBlock}${instructionsOrderedLinesBlock}</samp>`;
@@ -287,8 +275,6 @@ ${siteNameBlock}
 
 ${liveBlock}
 
-${detailsBlock}
-
 ${archiveBlock}
 
 ${instructionsBlock}
@@ -297,5 +283,10 @@ ${commandsBlock}
 `;
 
 writeFileSync(readmeUrl, updatedReadme.trim() + '\n');
+writeFileSync(
+    new URL('../README.txt', import.meta.url),
+    updatedReadme.trim().replaceAll('<samp>', '').replaceAll('</samp>', '').replaceAll('\\', '') + '\n',
+);
 
 console.log(`Wrote ${everyVersion.length} versions to README.md`);
+console.log(`Wrote ${everyVersion.length} versions to README.txt`);
