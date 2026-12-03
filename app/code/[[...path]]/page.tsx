@@ -5,7 +5,7 @@ import { CodeView } from '@/components/CodeView';
 import { trackedFiles } from '@/app/files';
 import styles from '@/components/CodeView/CodeView.module.scss';
 
-const repoName = 'stephenmatheis.com';
+const siteName = 'stephenmatheis.com';
 
 type Entry = {
     name: string;
@@ -68,11 +68,9 @@ function Breadcrumbs({ path }: { path: string[] }) {
         <nav aria-label="Breadcrumbs" className={styles['code-block']}>
             <pre>
                 <code>
-                    {path.length > 0 ? (
-                        <a href={codeHref([])}>{repoName}</a>
-                    ) : (
-                        <span aria-current="page">{repoName}</span>
-                    )}
+                    <a href="/">{siteName}</a>
+                    {' / '}
+                    {path.length > 0 ? <a href={codeHref([])}>code</a> : <span aria-current="page">code</span>}
                     {path.map((segment, index) => {
                         const href = codeHref(path.slice(0, index + 1));
                         const isCurrent = index === path.length - 1;
