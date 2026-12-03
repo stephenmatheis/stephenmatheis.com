@@ -6,6 +6,8 @@ import { isSupportedLanguage } from '@pierre/highlights';
 import { CodeBlock } from '@/components/CodeBlock';
 import styles from '@/components/CodeBlock/CodeBlock.module.scss';
 
+const repoName = 'stephenmatheis.com';
+
 type Entry = {
     name: string;
     isFolder: boolean;
@@ -61,6 +63,37 @@ function languageFor(file: string) {
     return isSupportedLanguage(extension) ? extension : 'text';
 }
 
+function Breadcrumbs({ path }: { path: string[] }) {
+    return (
+        <nav aria-label="Breadcrumbs" className={styles['code-block']}>
+            <pre>
+                <code>
+                    {path.length > 0 ? (
+                        <Link href="/code">{repoName}</Link>
+                    ) : (
+                        <span aria-current="page">{repoName}</span>
+                    )}
+                    {path.map((segment, index) => {
+                        const href = `/code/${path.slice(0, index + 1).join('/')}`;
+                        const isCurrent = index === path.length - 1;
+
+                        return (
+                            <Fragment key={href}>
+                                {' / '}
+                                {isCurrent ? (
+                                    <span aria-current="page">{segment}</span>
+                                ) : (
+                                    <Link href={href}>{segment}</Link>
+                                )}
+                            </Fragment>
+                        );
+                    })}
+                </code>
+            </pre>
+        </nav>
+    );
+}
+
 export function generateStaticParams() {
     const files = textFiles();
 
@@ -73,27 +106,35 @@ export default async function Page({ params }: PageProps<'/code/[[...path]]'>) {
     const files = textFiles();
 
     if (files.includes(target)) {
-        return <CodeBlock file={target} lang={languageFor(target)} />;
+        return (
+            <>
+                <Breadcrumbs path={path} />
+                <CodeBlock file={target} lang={languageFor(target)} />
+            </>
+        );
     }
 
     const parent = path.slice(0, -1).join('/');
 
     return (
-        <div className={styles['code-block']}>
-            <pre>
-                <code>
-                    {target && <Link href={parent ? `/code/${parent}` : '/code'}>../</Link>}
-                    {target && '\n'}
-                    {entriesIn(target, files).map((entry) => (
-                        <Fragment key={entry.name}>
-                            <Link href={`/code/${target ? `${target}/` : ''}${entry.name}`}>
-                                {entry.isFolder ? `${entry.name}/` : entry.name}
-                            </Link>
-                            {'\n'}
-                        </Fragment>
-                    ))}
-                </code>
-            </pre>
-        </div>
+        <>
+            <Breadcrumbs path={path} />
+            <div className={styles['code-block']}>
+                <pre>
+                    <code>
+                        {target && <Link href={parent ? `/code/${parent}` : '/code'}>../</Link>}
+                        {target && '\n'}
+                        {entriesIn(target, files).map((entry) => (
+                            <Fragment key={entry.name}>
+                                <Link href={`/code/${target ? `${target}/` : ''}${entry.name}`}>
+                                    {entry.isFolder ? `${entry.name}/` : entry.name}
+                                </Link>
+                                {'\n'}
+                            </Fragment>
+                        ))}
+                    </code>
+                </pre>
+            </div>
+        </>
     );
 }
