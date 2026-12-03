@@ -50,6 +50,6 @@ export function html({ file, lang, themes }: Options) {
             // External links
             .replace(/(https?:\/\/[^\s<"')]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
             // Internal routes
-            .replace(/(['"])((?:<[^>]+>)*)(\/[a-zA-Z0-9/_-]*)((?:<[^>]+>)*)\1/g, '$1$2<a href="$3">$3</a>$4$1')
+            .replace(/(['"])((?:<[^>]+>)*)(\/[a-zA-Z0-9/_.-]*)((?:<[^>]+>)*)\1/g, '$1$2<a href="$3">$3</a>$4$1')
     );
 }

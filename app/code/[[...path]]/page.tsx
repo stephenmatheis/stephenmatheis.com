@@ -1,7 +1,6 @@
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { Fragment } from 'react';
-import Link from 'next/link';
 import { isSupportedLanguage } from '@pierre/highlights';
 import { CodeBlock } from '@/components/CodeBlock';
 import styles from '@/components/CodeBlock/CodeBlock.module.scss';
@@ -63,28 +62,28 @@ function languageFor(file: string) {
     return isSupportedLanguage(extension) ? extension : 'text';
 }
 
+function codeHref(segments: string[]) {
+    return ['/code', ...segments].join('/');
+}
+
 function Breadcrumbs({ path }: { path: string[] }) {
     return (
         <nav aria-label="Breadcrumbs" className={styles['code-block']}>
             <pre>
                 <code>
                     {path.length > 0 ? (
-                        <Link href="/code">{repoName}</Link>
+                        <a href={codeHref([])}>{repoName}</a>
                     ) : (
                         <span aria-current="page">{repoName}</span>
                     )}
                     {path.map((segment, index) => {
-                        const href = `/code/${path.slice(0, index + 1).join('/')}`;
+                        const href = codeHref(path.slice(0, index + 1));
                         const isCurrent = index === path.length - 1;
 
                         return (
                             <Fragment key={href}>
                                 {' / '}
-                                {isCurrent ? (
-                                    <span aria-current="page">{segment}</span>
-                                ) : (
-                                    <Link href={href}>{segment}</Link>
-                                )}
+                                {isCurrent ? <span aria-current="page">{segment}</span> : <a href={href}>{segment}</a>}
                             </Fragment>
                         );
                     })}
@@ -101,7 +100,8 @@ export function generateStaticParams() {
 }
 
 export default async function Page({ params }: PageProps<'/code/[[...path]]'>) {
-    const { path = [] } = await params;
+    const { path: encodedPath = [] } = await params;
+    const path = encodedPath.map(decodeURIComponent);
     const target = path.join('/');
     const files = textFiles();
 
@@ -114,21 +114,19 @@ export default async function Page({ params }: PageProps<'/code/[[...path]]'>) {
         );
     }
 
-    const parent = path.slice(0, -1).join('/');
-
     return (
         <>
             <Breadcrumbs path={path} />
             <div className={styles['code-block']}>
                 <pre>
                     <code>
-                        {target && <Link href={parent ? `/code/${parent}` : '/code'}>../</Link>}
+                        {target && <a href={codeHref(path.slice(0, -1))}>../</a>}
                         {target && '\n'}
                         {entriesIn(target, files).map((entry) => (
                             <Fragment key={entry.name}>
-                                <Link href={`/code/${target ? `${target}/` : ''}${entry.name}`}>
+                                <a href={codeHref([...path, entry.name])}>
                                     {entry.isFolder ? `${entry.name}/` : entry.name}
-                                </Link>
+                                </a>
                                 {'\n'}
                             </Fragment>
                         ))}
