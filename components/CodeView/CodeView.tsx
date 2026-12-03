@@ -3,6 +3,7 @@ import { codeToTokens, type ThemedToken } from '@pierre/highlights';
 import { definitionLinks } from '@/app/definitions';
 import { routeLinks, urlLinks, type Link } from '@/app/links';
 import { raw } from '@/app/raw';
+import { CodeFrame } from '@/components/CodeFrame';
 import { monoDark, monoLight, mutedDark, mutedLight } from '@/app/theme';
 import styles from './CodeView.module.scss';
 
@@ -61,48 +62,41 @@ export function CodeView({ file, lang, muted = false }: CodeViewProps) {
     });
 
     return (
-        <div className={styles['code-view']}>
-            <pre style={{ color: fg }}>
-                <code>
-                    {tokens.map((line, lineIndex) => (
-                        <Fragment key={lineIndex}>
-                            {lineIndex > 0 && '\n'}
-                            <span id={`L${lineIndex + 1}`}>
-                                {runsFor(line, links).map((run, runIndex) => {
-                                    // URL and route links show the link color; plain code and definitions keep their token colors
-                                    const keepsTokenColor = !run.link || run.link.kind === 'definition';
-                                    const spans = run.pieces.map((piece, pieceIndex) => (
-                                        <span
-                                            key={pieceIndex}
-                                            style={keepsTokenColor ? piece.token.htmlStyle : undefined}
-                                        >
-                                            {piece.text}
-                                        </span>
-                                    ));
+        <CodeFrame className={styles['code-view']} color={fg}>
+            {tokens.map((line, lineIndex) => (
+                <Fragment key={lineIndex}>
+                    {lineIndex > 0 && '\n'}
+                    <span id={`L${lineIndex + 1}`}>
+                        {runsFor(line, links).map((run, runIndex) => {
+                            // URL and route links show the link color; plain code and definitions keep their token colors
+                            const keepsTokenColor = !run.link || run.link.kind === 'definition';
+                            const spans = run.pieces.map((piece, pieceIndex) => (
+                                <span key={pieceIndex} style={keepsTokenColor ? piece.token.htmlStyle : undefined}>
+                                    {piece.text}
+                                </span>
+                            ));
 
-                                    if (!run.link) {
-                                        return <Fragment key={runIndex}>{spans}</Fragment>;
-                                    }
+                            if (!run.link) {
+                                return <Fragment key={runIndex}>{spans}</Fragment>;
+                            }
 
-                                    const isUrl = run.link.kind === 'url';
+                            const isUrl = run.link.kind === 'url';
 
-                                    return (
-                                        <a
-                                            key={runIndex}
-                                            href={run.link.href}
-                                            className={run.link.kind === 'definition' ? styles.definition : undefined}
-                                            target={isUrl ? '_blank' : undefined}
-                                            rel={isUrl ? 'noopener noreferrer' : undefined}
-                                        >
-                                            {spans}
-                                        </a>
-                                    );
-                                })}
-                            </span>
-                        </Fragment>
-                    ))}
-                </code>
-            </pre>
-        </div>
+                            return (
+                                <a
+                                    key={runIndex}
+                                    href={run.link.href}
+                                    className={run.link.kind === 'definition' ? styles.definition : undefined}
+                                    target={isUrl ? '_blank' : undefined}
+                                    rel={isUrl ? 'noopener noreferrer' : undefined}
+                                >
+                                    {spans}
+                                </a>
+                            );
+                        })}
+                    </span>
+                </Fragment>
+            ))}
+        </CodeFrame>
     );
 }

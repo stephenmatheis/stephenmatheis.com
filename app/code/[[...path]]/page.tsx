@@ -1,11 +1,12 @@
 import { readFileSync, statSync } from 'node:fs';
 import { Fragment } from 'react';
 import { isSupportedLanguage } from '@pierre/highlights';
-import { CodeView } from '@/components/CodeView';
 import { trackedFiles } from '@/app/files';
-import styles from '@/components/CodeView/CodeView.module.scss';
-
-const siteName = 'stephenmatheis.com';
+import { codeHref } from '@/app/links';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { CodeFrame } from '@/components/CodeFrame';
+import { CodeView } from '@/components/CodeView';
+import styles from './page.module.scss';
 
 type Entry = {
     name: string;
@@ -59,45 +60,10 @@ function languageFor(file: string) {
     return isSupportedLanguage(extension) ? extension : 'text';
 }
 
-function codeHref(segments: string[]) {
-    return ['/code', ...segments].join('/');
-}
-
-function Breadcrumbs({ path }: { path: string[] }) {
-    return (
-        <nav aria-label="Breadcrumbs" className={styles['code-view']}>
-            <pre>
-                <code>
-                    <a href="/">{siteName}</a>
-                    {' / '}
-                    {path.length > 0 ? <a href={codeHref([])}>code</a> : <span aria-current="page">code</span>}
-                    {path.map((segment, index) => {
-                        const href = codeHref(path.slice(0, index + 1));
-                        const isCurrent = index === path.length - 1;
-
-                        return (
-                            <Fragment key={href}>
-                                {' / '}
-                                {isCurrent ? <span aria-current="page">{segment}</span> : <a href={href}>{segment}</a>}
-                            </Fragment>
-                        );
-                    })}
-                </code>
-            </pre>
-        </nav>
-    );
-}
-
 function BinaryFile({ file }: { file: string }) {
     const kilobytes = (statSync(file).size / 1024).toFixed(1);
 
-    return (
-        <div className={styles['code-view']}>
-            <pre>
-                <code>Binary file not shown · {kilobytes} KB</code>
-            </pre>
-        </div>
-    );
+    return <CodeFrame>Binary file not shown · {kilobytes} KB</CodeFrame>;
 }
 
 export function generateStaticParams() {
@@ -114,32 +80,26 @@ export default async function Page({ params }: PageProps<'/code/[[...path]]'>) {
 
     if (files.includes(target)) {
         return (
-            <>
+            <div className={styles.page}>
                 <Breadcrumbs path={path} />
                 {isText(target) ? <CodeView file={target} lang={languageFor(target)} /> : <BinaryFile file={target} />}
-            </>
+            </div>
         );
     }
 
     return (
-        <>
+        <div className={styles.page}>
             <Breadcrumbs path={path} />
-            <div className={styles['code-view']}>
-                <pre>
-                    <code>
-                        {target && <a href={codeHref(path.slice(0, -1))}>../</a>}
-                        {target && '\n'}
-                        {entriesIn(target, files).map((entry) => (
-                            <Fragment key={entry.name}>
-                                <a href={codeHref([...path, entry.name])}>
-                                    {entry.isFolder ? `${entry.name}/` : entry.name}
-                                </a>
-                                {'\n'}
-                            </Fragment>
-                        ))}
-                    </code>
-                </pre>
-            </div>
-        </>
+            <CodeFrame>
+                {target && <a href={codeHref(path.slice(0, -1))}>../</a>}
+                {target && '\n'}
+                {entriesIn(target, files).map((entry) => (
+                    <Fragment key={entry.name}>
+                        <a href={codeHref([...path, entry.name])}>{entry.isFolder ? `${entry.name}/` : entry.name}</a>
+                        {'\n'}
+                    </Fragment>
+                ))}
+            </CodeFrame>
+        </div>
     );
 }

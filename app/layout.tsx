@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import localFont from 'next/font/local';
 import './globals.scss';
+import localFont from 'next/font/local';
+import styles from './layout.module.scss';
 
 export const metadata: Metadata = {
     title: 'Stephen Matheis',
@@ -15,7 +16,9 @@ const CommitMono = localFont({
 export default function RootLayout({ children }: LayoutProps<'/'>) {
     return (
         <html lang="en">
-            <body className={CommitMono.variable}>{children}</body>
+            <body className={CommitMono.variable}>
+                <main className={styles.main}>{children}</main>
+            </body>
         </html>
     );
 }

@@ -22,3 +22,7 @@ export function routeLinks(source: string): Link[] {
         kind: 'route',
     }));
 }
+
+export function codeHref(segments: string[]) {
+    return ['/code', ...segments].join('/');
+}
