@@ -9,7 +9,7 @@ const grayLight = '#aaaaaa';
 const grayDark = '#666666';
 
 export const mutedLight: Theme = {
-    name: 'Mono Light',
+    name: 'Muted Light',
     appearance: 'light',
     style: {
         'editor.background': '#ffffff',
@@ -75,7 +75,7 @@ export const mutedLight: Theme = {
 };
 
 export const mutedDark: Theme = {
-    name: 'Mono Dark',
+    name: 'Muted Dark',
     appearance: 'dark',
     style: {
         'editor.background': '#000000',
