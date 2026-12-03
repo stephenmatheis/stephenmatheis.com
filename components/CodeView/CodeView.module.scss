@@ -21,6 +21,15 @@
                 &::selection {
                     color: inherit;
                 }
+
+                &.definition {
+                    color: inherit;
+                    text-decoration: none;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
+                }
             }
         }
     }

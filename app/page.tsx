@@ -1,5 +1,5 @@
-import { CodeBlock } from '@/components/CodeBlock';
+import { CodeView } from '@/components/CodeView';
 
 export default function Page() {
-    return <CodeBlock file="html/index.html" lang="html" muted />;
+    return <CodeView file="html/index.html" lang="html" muted />;
 }
