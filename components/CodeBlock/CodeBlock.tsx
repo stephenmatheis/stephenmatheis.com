@@ -18,5 +18,5 @@ export function CodeBlock({ file, lang, slug, themes, muted = false, isIndex }: 
         themes: muted ? { light: mutedLight, dark: mutedDark } : themes,
     });
 
-    return <div className={styles['code-block']} aria-hidden="true" dangerouslySetInnerHTML={{ __html: code }} />;
+    return <div className={styles['code-block']} dangerouslySetInnerHTML={{ __html: code }} />;
 }
