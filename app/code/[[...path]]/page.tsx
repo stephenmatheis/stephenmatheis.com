@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { Fragment } from 'react';
 import { isSupportedLanguage } from '@pierre/highlights';
 import { CodeBlock } from '@/components/CodeBlock';
@@ -16,7 +16,7 @@ function textFiles() {
     return execSync('git ls-files', { encoding: 'utf8' })
         .trim()
         .split('\n')
-        .filter((file) => !readFileSync(file).includes(0));
+        .filter((file) => existsSync(file) && !readFileSync(file).includes(0));
 }
 
 function folders(files: string[]) {
