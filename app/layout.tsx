@@ -4,7 +4,7 @@ import './globals.scss';
 
 export const metadata: Metadata = {
     title: 'Stephen Matheis',
-    description: 'My website.',
+    description: 'Stephen Matheis. Software Engineer in Austin, TX.',
 };
 
 const CommitMono = localFont({
