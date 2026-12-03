@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { Fragment } from 'react';
 import { isSupportedLanguage } from '@pierre/highlights';
 import { CodeBlock } from '@/components/CodeBlock';
@@ -12,11 +12,15 @@ type Entry = {
     isFolder: boolean;
 };
 
-function textFiles() {
+function trackedFiles() {
     return execSync('git ls-files', { encoding: 'utf8' })
         .trim()
         .split('\n')
-        .filter((file) => existsSync(file) && !readFileSync(file).includes(0));
+        .filter((file) => existsSync(file));
+}
+
+function isText(file: string) {
+    return !readFileSync(file).includes(0);
 }
 
 function folders(files: string[]) {
@@ -93,8 +97,20 @@ function Breadcrumbs({ path }: { path: string[] }) {
     );
 }
 
+function BinaryFile({ file }: { file: string }) {
+    const kilobytes = (statSync(file).size / 1024).toFixed(1);
+
+    return (
+        <div className={styles['code-block']}>
+            <pre>
+                <code>Binary file not shown · {kilobytes} KB</code>
+            </pre>
+        </div>
+    );
+}
+
 export function generateStaticParams() {
-    const files = textFiles();
+    const files = trackedFiles();
 
     return [...folders(files), ...files].map((path) => ({ path: path ? path.split('/') : [] }));
 }
@@ -103,13 +119,13 @@ export default async function Page({ params }: PageProps<'/code/[[...path]]'>) {
     const { path: encodedPath = [] } = await params;
     const path = encodedPath.map(decodeURIComponent);
     const target = path.join('/');
-    const files = textFiles();
+    const files = trackedFiles();
 
     if (files.includes(target)) {
         return (
             <>
                 <Breadcrumbs path={path} />
-                <CodeBlock file={target} lang={languageFor(target)} />
+                {isText(target) ? <CodeBlock file={target} lang={languageFor(target)} /> : <BinaryFile file={target} />}
             </>
         );
     }
