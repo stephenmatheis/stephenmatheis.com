@@ -3,11 +3,8 @@ import localFont from 'next/font/local';
 import './globals.scss';
 
 export const metadata: Metadata = {
-    title: '# Stephen Matheis',
+    title: 'Stephen Matheis',
     description: 'My website.',
-    icons: {
-        icon: '/favicons/light/frame-0.svg',
-    },
 };
 
 const CommitMono = localFont({

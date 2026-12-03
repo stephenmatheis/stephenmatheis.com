@@ -1,0 +1,33 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        rect {
+            fill: black;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            rect {
+                fill: white;
+            }
+        }
+    </style>
+    <rect x="10" y="2" width="4" height="4" fill="black" />
+    <rect x="14" y="2" width="4" height="4" fill="black" />
+    <rect x="18" y="2" width="4" height="4" fill="black" />
+    <rect x="22" y="6" width="4" height="4" fill="black" />
+    <rect x="22" y="10" width="4" height="4" fill="black" />
+    <rect x="22" y="14" width="4" height="4" fill="black" />
+    <rect x="6" y="6" width="4" height="4" fill="black" />
+    <rect x="6" y="10" width="4" height="4" fill="black" />
+    <rect x="6" y="14" width="4" height="4" fill="black" />
+    <rect x="14" y="10" width="4" height="4" fill="black" />
+    <rect x="14" y="14" width="4" height="4" fill="black" />
+    <rect x="14" y="18" width="4" height="4" fill="black" />
+    <rect x="18" y="14" width="4" height="4" fill="black" />
+    <rect x="18" y="18" width="4" height="4" fill="black" />
+    <rect x="14" y="26" width="4" height="4" fill="black" />
+    <rect x="22" y="26" width="4" height="4" fill="black" />
+    <rect x="18" y="26" width="4" height="4" fill="black" />
+    <rect x="10" y="26" width="4" height="4" fill="black" />
+    <rect x="6" y="18" width="4" height="4" fill="black" />
+    <rect x="6" y="22" width="4" height="4" fill="black" />
+</svg>
