@@ -1,8 +1,8 @@
-import { execSync } from 'node:child_process';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { Fragment } from 'react';
 import { isSupportedLanguage } from '@pierre/highlights';
 import { CodeBlock } from '@/components/CodeBlock';
+import { trackedFiles } from '@/app/imports';
 import styles from '@/components/CodeBlock/CodeBlock.module.scss';
 
 const repoName = 'stephenmatheis.com';
@@ -11,13 +11,6 @@ type Entry = {
     name: string;
     isFolder: boolean;
 };
-
-function trackedFiles() {
-    return execSync('git ls-files', { encoding: 'utf8' })
-        .trim()
-        .split('\n')
-        .filter((file) => existsSync(file));
-}
 
 function isText(file: string) {
     return !readFileSync(file).includes(0);

@@ -2,6 +2,7 @@ import { codeToHtml } from '@pierre/highlights';
 import type { Lang, Theme, ThemeSyntaxSettings } from '@pierre/highlights';
 import { monoDark, monoLight } from './theme';
 import { raw } from './raw';
+import { resolveImport, trackedFiles } from './imports';
 
 export type Options = {
     file: string;
@@ -45,11 +46,19 @@ export function html({ file, lang, themes }: Options) {
         );
     }
 
+    const files = trackedFiles();
+
     return (
         output
             // External links
             .replace(/(https?:\/\/[^\s<"')]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
             // Internal routes
             .replace(/(['"])((?:<[^>]+>)*)(\/[a-zA-Z0-9/_.-]*)((?:<[^>]+>)*)\1/g, '$1$2<a href="$3">$3</a>$4$1')
+            // Imports (chained last, so hrefs added aren't linked again if matched above)
+            .replace(/(['"])([^'"\s<>]+)\1/g, (match, quote, specifier) => {
+                const target = resolveImport(file, specifier, files);
+
+                return target ? `${quote}<a href="/code/${target}">${specifier}</a>${quote}` : match;
+            })
     );
 }
