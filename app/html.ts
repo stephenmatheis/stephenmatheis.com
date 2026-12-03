@@ -51,11 +51,8 @@ export function html({ file, lang, themes }: Options) {
     return (
         output
             // External links
-            .replace(/(https?:\/\/[^\s<"']+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
+            .replace(/(https?:\/\/[^\s<"')]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
             // Internal routes
             .replace(/(['"])((?:<[^>]+>)*)(\/[a-zA-Z0-9/_-]*)((?:<[^>]+>)*)\1/g, '$1$2<a href="$3">$3</a>$4$1')
-            // Markdown Links
-            // /(?<!!)\[([^\]]+)\]\(([^)]+)\)/g // ignore images variant
-            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '[$1](<a href="$2">$2</a>)')
     );
 }
