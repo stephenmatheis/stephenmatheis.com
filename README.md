@@ -51,7 +51,7 @@
 <samp>To archive the live version:\
 1\. Push &grave;main&grave; to a new branch named &grave;vNN/name&grave;.\
 2\. In Vercel, add &grave;vN.stephenmatheis.com&grave; as a domain for that branch.\
-3\. In &grave;scripts/readme.mts&grave;, move live into the archive object array, give it a name, then increment live's number.\
+3\. In &grave;scripts/versions.mts&grave;, move live into the archive object array, give it a name, then increment live's number.\
 4\. Run &grave;npm run readme&grave;.</samp>
 
 <samp>&grave;&grave;&grave;sh\
