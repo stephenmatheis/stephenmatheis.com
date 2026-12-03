@@ -6,9 +6,6 @@ import { raw } from './raw';
 export type Options = {
     file: string;
     lang?: Lang | (string & {});
-    slug?: string[];
-    path?: string;
-    isIndex?: boolean;
     themes?: {
         light?: Theme;
         dark?: Theme;
