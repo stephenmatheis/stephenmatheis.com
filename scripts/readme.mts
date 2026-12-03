@@ -282,11 +282,30 @@ ${instructionsBlock}
 ${commandsBlock}
 `;
 
-writeFileSync(readmeUrl, updatedReadme.trim() + '\n');
-writeFileSync(
-    new URL('../README.txt', import.meta.url),
-    updatedReadme.trim().replaceAll('<samp>', '').replaceAll('</samp>', '').replaceAll('\\', '') + '\n',
+const versionsUrl = new URL('../VERSIONS.txt', import.meta.url);
+const tableHeadings = ['Version', 'Name', 'Link', 'Code'];
+const tableRows = everyVersion.map((version) => [
+    `v${version.number}`,
+    version.name,
+    version === live ? 'https://stephenmatheis.com' : `https://v${version.number}.stephenmatheis.com`,
+    `${REPO_URL}/tree/${version.branch}`,
+]);
+const tableColumnWidths = tableHeadings.map((heading, column) =>
+    Math.max(heading.length, ...tableRows.map((row) => row[column].length)),
 );
+const tableSeparator = tableColumnWidths.map((width) => '-'.repeat(width));
+
+function tableLine(cells: string[]) {
+    return `| ${cells.map((cell, column) => cell.padEnd(tableColumnWidths[column])).join(' | ')} |`;
+}
+
+const updatedVersions = `# Versions
+
+${[tableHeadings, tableSeparator, ...tableRows].map(tableLine).join('\n')}
+`;
+
+writeFileSync(readmeUrl, updatedReadme.trim() + '\n');
+writeFileSync(versionsUrl, updatedVersions);
 
 console.log(`Wrote ${everyVersion.length} versions to README.md`);
-console.log(`Wrote ${everyVersion.length} versions to README.txt`);
+console.log(`Wrote ${everyVersion.length} versions to VERSIONS.txt`);
