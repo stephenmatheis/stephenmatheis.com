@@ -65,7 +65,7 @@ function codeHref(segments: string[]) {
 
 function Breadcrumbs({ path }: { path: string[] }) {
     return (
-        <nav aria-label="Breadcrumbs" className={styles['code-block']}>
+        <nav aria-label="Breadcrumbs" className={styles['code-view']}>
             <pre>
                 <code>
                     <a href="/">{siteName}</a>
@@ -92,7 +92,7 @@ function BinaryFile({ file }: { file: string }) {
     const kilobytes = (statSync(file).size / 1024).toFixed(1);
 
     return (
-        <div className={styles['code-block']}>
+        <div className={styles['code-view']}>
             <pre>
                 <code>Binary file not shown · {kilobytes} KB</code>
             </pre>
@@ -124,7 +124,7 @@ export default async function Page({ params }: PageProps<'/code/[[...path]]'>) {
     return (
         <>
             <Breadcrumbs path={path} />
-            <div className={styles['code-block']}>
+            <div className={styles['code-view']}>
                 <pre>
                     <code>
                         {target && <a href={codeHref(path.slice(0, -1))}>../</a>}

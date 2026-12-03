@@ -61,7 +61,7 @@ export function CodeView({ file, lang, muted = false }: CodeViewProps) {
     });
 
     return (
-        <div className={styles['code-block']}>
+        <div className={styles['code-view']}>
             <pre style={{ color: fg }}>
                 <code>
                     {tokens.map((line, lineIndex) => (
